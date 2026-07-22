@@ -9,7 +9,9 @@ class Students(SQLModel, table=True):
     )
     name: str = Field(sa_column=Column(VARCHAR(225), nullable=False))
     email: str = Field(sa_column=Column(VARCHAR(225), nullable=False, unique=True))
+    password: str = Field(sa_column=Column(VARCHAR(225), nullable=False))
     roll_num: int = Field(sa_column=Column(Integer, nullable=False, unique=True))
+
     phone_num: str = Field(sa_column=Column(VARCHAR(15), nullable=True))
 
 
@@ -19,6 +21,7 @@ class StudentCreate(SQLModel):
 
     name: str
     email: str
+    password: str | int
     roll_num: int
     phone_num: str
 
@@ -28,6 +31,7 @@ class StudentCreate(SQLModel):
                 {
                     "name": "talha",
                     "email": "talha@gmail.com",
+                    "password": "",
                     "roll_num": 1,
                     "phone_num": "0324283821",
                 }
@@ -39,6 +43,7 @@ class StudentCreate(SQLModel):
 class StudentUpdate(SQLModel):
     name: str | None = None
     email: str | None = None
+    password: str | int | None = None
     roll_num: int | None = None
     phone_num: str | None = None
 
@@ -46,8 +51,32 @@ class StudentUpdate(SQLModel):
 class StudentUpdateField(SQLModel):
     name: str | None = None
     email: str | None = None
+    password: str | int | None = None
     roll_num: int | None = None
     phone_num: str | None = None
+
+
+class LoginStudent(SQLModel):
+    email: str
+    password: str
+    model_config = {
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "email": "talha@gmail.com",
+                    "password": "talha123",
+                }
+            ]
+        }
+    }
+
+
+class StudentRead(SQLModel):
+    id: int
+    name: str
+    email: str
+    roll_num: int
+    phone_num: str
 
 
 # Request Model  →  Validate Data
