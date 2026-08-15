@@ -1,16 +1,17 @@
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
 from sqlmodel import Session
+
 from database.db import get_session
 from models.course_model import Course, CourseCreate
 from utils.depnd import get_autherization
-
 
 router = APIRouter(prefix="/course", dependencies=[Depends(get_autherization)])
 
 
 @router.get("")
 def get_course(session=Depends(get_session)):
+
     return ["Python", "Next.JS"]
 
 

@@ -1,7 +1,7 @@
 from sqlmodel import Session, select
-from database.db import get_session
-from models.stu_model import Students, StudentUpdate
-from fastapi import Depends
+
+# from database.db import db
+from models.stu_model import Students
 
 
 def get_student_login(login_data: dict, session: Session):
