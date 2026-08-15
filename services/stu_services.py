@@ -118,7 +118,8 @@ def edit_student_field(stu_id: int, student: StudentUpdateField, session: Sessio
             setattr(db_student, key, value)
 
         db_student = update_stu(db_student, session)
-        return f"student {db_student.name} was updated "
+        # return f"student {db_student.name} was updated "
+        return db_student
 
     except IntegrityError as ex:
         raise StudentDuplicateException()

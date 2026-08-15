@@ -30,7 +30,7 @@ class StudentServiceTests(unittest.TestCase):
                 session=session,
             )
 
-        self.assertEqual(updated_student, "student Updated was updated ")
+        self.assertIs(updated_student, existing_student)
         self.assertEqual(existing_student.password, "already_hashed_password")
 
 
