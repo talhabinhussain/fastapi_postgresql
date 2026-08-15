@@ -1,5 +1,5 @@
+from sqlalchemy import VARCHAR, Column, Identity, Integer
 from sqlmodel import Field, SQLModel
-from sqlalchemy import Column, VARCHAR, Identity, Integer
 
 
 # this is work as a ORM
@@ -11,7 +11,7 @@ class Students(SQLModel, table=True):
     email: str = Field(sa_column=Column(VARCHAR(225), nullable=False, unique=True))
     password: str = Field(sa_column=Column(VARCHAR(225), nullable=False))
     roll_num: int = Field(sa_column=Column(Integer, nullable=False, unique=True))
-
+    role: str = Field(sa_column=Column(VARCHAR(15), nullable=False, default="user"))
     phone_num: str = Field(sa_column=Column(VARCHAR(15), nullable=True))
 
 
@@ -24,6 +24,7 @@ class StudentCreate(SQLModel):
     password: str | int
     roll_num: int
     phone_num: str
+    role: str | None = None
 
     model_config = {
         "json_schema_extra": {
@@ -34,6 +35,7 @@ class StudentCreate(SQLModel):
                     "password": "",
                     "roll_num": 1,
                     "phone_num": "0324283821",
+                    "role": "user",
                 }
             ]
         }
@@ -77,6 +79,12 @@ class StudentRead(SQLModel):
     email: str
     roll_num: int
     phone_num: str
+    role: str
+
+
+class Token(SQLModel):
+    access_token: str
+    student: StudentRead
 
 
 # Request Model  →  Validate Data

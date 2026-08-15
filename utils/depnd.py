@@ -38,3 +38,14 @@ def get_autherization(token=Depends(oauth), session=Depends(get_session)):
 
     return authorize_student
     # return True
+
+
+def verify_self(student_id: int, authorize_student=Depends(get_autherization)):
+    # print()
+
+    if authorize_student.role == "admin":
+        return authorize_student
+
+    if student_id != authorize_student.id:
+        raise HTTPException(status_code=403, detail="You can only access your own data")
+    return authorize_student
