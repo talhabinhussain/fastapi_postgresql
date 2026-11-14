@@ -5,7 +5,8 @@ from sqlmodel import Field, SQLModel
 # this is work as a ORM
 class Students(SQLModel, table=True):
     id: int | None = Field(
-        default=None, sa_column=Column(Integer, Identity(), primary_key=True)
+        default=None,  sa_column=Column(Integer, Identity(), primary_key=True)
+        
     )
     name: str = Field(sa_column=Column(VARCHAR(225), nullable=False))
     email: str = Field(sa_column=Column(VARCHAR(225), nullable=False, unique=True))
